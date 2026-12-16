@@ -56,3 +56,8 @@ tzdata==2025.3
 urllib3==1.26.20
 watchdog==6.0.0
 wheel==0.45.1
+streamlit
+pandas
+pyrebase4
+qrcode[pil]
+Pillow
