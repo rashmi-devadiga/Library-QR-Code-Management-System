@@ -146,6 +146,18 @@ div.stButton > button:hover {
     [class*="st-key-platinum-achievements"] [data-testid="stHorizontalBlock"] > div {
         min-width: 0 !important;
     }
+
+    /* REWARDS HEADING - MOBILE */
+    [class*="st-key-rewards-heading"] [data-testid="stHorizontalBlock"] {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    [class*="st-key-rewards-heading"] [data-testid="stHorizontalBlock"] > div {
+        min-width: 0 !important;
+    }
 }
 
 /* STUDENT OVERVIEW - 2 COLUMN MOBILE GRID */
@@ -527,24 +539,25 @@ elif st.session_state.portal_view == "Rewards":
 
     with st.container(border=True):
         # Heading
-        col1, col2 = st.columns([5, 1])
-        with col1:
-            st.markdown("### My Reading Rewards")
-        with col2:
-            st.markdown("""
-                <div style="
-                    display: inline-block;
-                    background-color: #E5F5E9;
-                    color: #218838;
-                    padding: 5px 13px;
-                    border-radius: 20px;
-                    font-size: 13px;
-                    font-weight: 600;
-                    text-align: center;
-                ">
-                    Active
-                </div>
-            """, unsafe_allow_html=True)
+        with st.container(key="rewards-heading"):
+            col1, col2 = st.columns([5, 1])
+            with col1:
+                st.markdown("### My Reading Rewards")
+            with col2:
+                st.markdown("""
+                    <div style="
+                        display: inline-block;
+                        background-color: #E5F5E9;
+                        color: #218838;
+                        padding: 5px 13px;
+                        border-radius: 20px;
+                        font-size: 13px;
+                        font-weight: 600;
+                        text-align: center;
+                    ">
+                        Active
+                    </div>
+                """, unsafe_allow_html=True)
         # Current points
         st.markdown(
             f"<h1 style='color:#172B4D;'>{reward_points} Points</h1>",
