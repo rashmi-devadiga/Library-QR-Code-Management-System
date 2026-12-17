@@ -134,6 +134,18 @@ div.stButton > button:hover {
         padding: 5px !important;
         min-height: 42px !important;
     }
+
+    /* PLATINUM ACHIEVEMENTS - MOBILE */
+    [class*="st-key-platinum-achievements"] [data-testid="stHorizontalBlock"] {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+
+    [class*="st-key-platinum-achievements"] [data-testid="stHorizontalBlock"] > div {
+        min-width: 0 !important;
+    }
 }
 
 /* STUDENT OVERVIEW - 2 COLUMN MOBILE GRID */
@@ -556,17 +568,18 @@ elif st.session_state.portal_view == "Rewards":
         st.divider()
         # Platinum Achievements
         st.markdown("### Platinum Achievements")
-        col1, col2, col3 = st.columns([1, 5, 1])
-        with col1:
-            st.image("icons/trophy.png", width=55)
-        with col2:
-            st.markdown("**Platinum completed**")
-            st.caption(
-                "Number of times the student has reached 100 points."
-            )
-        with col3:
-            st.markdown(
-                f"<h2 style='text-align:center;color:#172B4D;'>"
-                f"{platinum_count}</h2>",
-                unsafe_allow_html=True
-            )
+        with st.container(key="platinum-achievements"):
+            col1, col2, col3 = st.columns([1, 5, 1])
+            with col1:
+                st.image("icons/trophy.png", width=55)
+            with col2:
+                st.markdown("**Platinum completed**")
+                st.caption(
+                    "Number of times the student has reached 100 points."
+                )
+            with col3:
+                st.markdown(
+                    f"<h2 style='text-align:center;color:#172B4D;'>"
+                    f"{platinum_count}</h2>",
+                    unsafe_allow_html=True
+                )
