@@ -62,6 +62,29 @@ st.markdown("""
     background: #FFF3CD;
     color: #856404;
 }
+
+/* BROWSE FILTERS - MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+
+    [class*="st-key-book-filters"] [data-testid="stHorizontalBlock"] {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        gap: 8px !important;
+    }
+
+    [class*="st-key-book-filters"] [data-testid="stHorizontalBlock"] > div {
+        flex: 1 1 0% !important;
+        min-width: 0 !important;
+        width: 33.33% !important;
+    }
+
+    [class*="st-key-book-filters"] button {
+        font-size: 13px !important;
+        padding: 5px !important;
+        min-height: 42px !important;
+        white-space: nowrap !important;
+    }
+}
 </style>
 """, unsafe_allow_html=True)
 st.markdown("""
@@ -92,31 +115,32 @@ with col2:
         st.switch_page("pages/student/student_status.py")
 
 #  FILTER BUTTONS 
-filter_col1, filter_col2, filter_col3, empty_col = st.columns([1, 1, 1, 5])
-with filter_col1:
-    if st.button(
-        "All",
-        use_container_width=True,
-        type="primary" if st.session_state.book_filter == "All" else "secondary"
-    ):
-        st.session_state.book_filter = "All"
-        st.rerun()
-with filter_col2:
-    if st.button(
-        "Popular",
-        use_container_width=True,
-        type="primary" if st.session_state.book_filter == "Popular" else "secondary"
-    ):
-        st.session_state.book_filter = "Popular"
-        st.rerun()
-with filter_col3:
-    if st.button(
-        "Available",
-        use_container_width=True,
-        type="primary" if st.session_state.book_filter == "Available" else "secondary"
-    ):
-        st.session_state.book_filter = "Available"
-        st.rerun()
+with st.container(key="book-filters"):
+    filter_col1, filter_col2, filter_col3, empty_col = st.columns([1, 1, 1, 5])
+    with filter_col1:
+        if st.button(
+            "All",
+            use_container_width=True,
+            type="primary" if st.session_state.book_filter == "All" else "secondary"
+        ):
+            st.session_state.book_filter = "All"
+            st.rerun()
+    with filter_col2:
+        if st.button(
+            "Popular",
+            use_container_width=True,
+            type="primary" if st.session_state.book_filter == "Popular" else "secondary"
+        ):
+            st.session_state.book_filter = "Popular"
+            st.rerun()
+    with filter_col3:
+        if st.button(
+            "Available",
+            use_container_width=True,
+            type="primary" if st.session_state.book_filter == "Available" else "secondary"
+        ):
+            st.session_state.book_filter = "Available"
+            st.rerun()
 st.divider()
 
 # FETCH BOOKS 
