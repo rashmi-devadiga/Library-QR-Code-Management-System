@@ -61,3 +61,4 @@ pandas
 pyrebase4
 qrcode[pil]
 Pillow
+streamlit-js-eval

@@ -1,4 +1,5 @@
 import streamlit as st
+from streamlit_js_eval import streamlit_js_eval
 import pyrebase
 from firebase_config import firebase_config
 import base64
@@ -20,6 +21,28 @@ if "logged_in" not in st.session_state:
 st.set_page_config(
     page_title="Library Management System",
     layout="wide"
+)
+st.markdown(
+    """
+    <style>
+    iframe[title*="streamlit_js_eval"] {
+        height: 0 !important;
+        min-height: 0 !important;
+        border: 0 !important;
+    }
+
+    div[data-testid="stCustomComponentV1"]:has(
+        iframe[title*="streamlit_js_eval"]
+    ) {
+        height: 0 !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
 )
 st.markdown(
     """
@@ -53,6 +76,14 @@ db = firebase.database()
 
 #  LOGIN PAGE 
 def login_page():
+    is_mobile = streamlit_js_eval(
+        js_expressions="""
+            window.matchMedia("(max-width: 768px)").matches ||
+            /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+        """,
+        key="mobile_detection",
+        want_output=True
+    )
     image_path = "images/background2.png"
     with open(image_path, "rb") as image_file:
         image_data = image_file.read()
@@ -209,70 +240,86 @@ def login_page():
 
     # ADMIN LOGIN
     elif st.session_state.login_type == "admin":
-        left, center, right = st.columns([2, 3, 2])
-        with center:
-            with st.container(key="admin-login-card", border=True):
-                col1, col2 = st.columns([0.25, 0.75])
-                with col1:
-                    st.image("icons/admin.png", width=65)
-                with col2:
-                    st.subheader("Administrator Login")
-                email = st.text_input(
-                    "Email",
-                    placeholder="Enter your email"
+        if is_mobile is None:
+            st.info("Checking device...")
+        elif is_mobile:
+            with st.container(border=True):
+                st.warning(
+                    "Please access the Administrator Portal "
+                    "using a laptop or desktop."
                 )
-                password = st.text_input(
-                    "Password",
-                    type="password",
-                    placeholder="Enter your password"
+                st.info(
+                    "The Administrator Portal is not available "
+                    "on mobile devices."
                 )
-                # ERROR STATE 
-                if "login_error" not in st.session_state:
-                    st.session_state.login_error = None
-                #  SHOW MESSAGE ABOVE BUTTONS 
-                st.markdown("""
-                <style>
-                div[data-testid="stAlert"] {
-                    width: 100% !important;
-                    max-width: 100% !important;
-                    box-sizing: border-box;
-                }
-                </style>
-                """, unsafe_allow_html=True)
-                if st.session_state.login_error == "empty":
-                    st.warning("Please enter email and password")
-                elif st.session_state.login_error == "invalid":
-                    st.error("Invalid email or password")
-                btn1, btn2 = st.columns(2)
-                # Login button
-                with btn1:
-                    if st.button("Login", use_container_width=True):
-                        if not email or not password:
-                            st.session_state.login_error = "empty"
-                        else:
-                            user = None
-                            try:
-                                user = auth.sign_in_with_email_and_password(email, password)
-                            except:
-                                user = None
-                            #  VERIFY LOGIN 
-                            if user and user.get("idToken"):
-                                st.session_state.logged_in = True
-                                st.session_state.role = "admin"
-                                st.session_state.user_email = email
-                                st.session_state.login_error = None
-                                st.rerun()
-                                st.stop()
-                            else:
-                                st.session_state.login_error = "invalid"
-                        st.rerun()
-
-                # Back button
-                with btn2:
-                    if st.button("Back", use_container_width=True):
-                        st.session_state.login_type = None
+                if st.button("Back", use_container_width=True):
+                    st.session_state.login_type = None
+                    st.rerun()
+        else:
+            left, center, right = st.columns([2, 3, 2])
+            with center:
+                with st.container(key="admin-login-card", border=True):
+                    col1, col2 = st.columns([0.25, 0.75])
+                    with col1:
+                        st.image("icons/admin.png", width=65)
+                    with col2:
+                        st.subheader("Administrator Login")
+                    email = st.text_input(
+                        "Email",
+                        placeholder="Enter your email"
+                    )
+                    password = st.text_input(
+                        "Password",
+                        type="password",
+                        placeholder="Enter your password"
+                    )
+                    # ERROR STATE 
+                    if "login_error" not in st.session_state:
                         st.session_state.login_error = None
-                        st.rerun()
+                    #  SHOW MESSAGE ABOVE BUTTONS 
+                    st.markdown("""
+                    <style>
+                    div[data-testid="stAlert"] {
+                        width: 100% !important;
+                        max-width: 100% !important;
+                        box-sizing: border-box;
+                    }
+                    </style>
+                    """, unsafe_allow_html=True)
+                    if st.session_state.login_error == "empty":
+                        st.warning("Please enter email and password")
+                    elif st.session_state.login_error == "invalid":
+                        st.error("Invalid email or password")
+                    btn1, btn2 = st.columns(2)
+                    # Login button
+                    with btn1:
+                        if st.button("Login", use_container_width=True):
+                            if not email or not password:
+                                st.session_state.login_error = "empty"
+                            else:
+                                user = None
+                                try:
+                                    user = auth.sign_in_with_email_and_password(email, password)
+                                except:
+                                    user = None
+                                #  VERIFY LOGIN 
+                                if user and user.get("idToken"):
+                                    st.session_state.logged_in = True
+                                    st.session_state.role = "admin"
+                                    st.session_state.user_email = email
+                                    st.session_state.login_error = None
+                                    st.rerun()
+                                    st.stop()
+                                else:
+                                    st.session_state.login_error = "invalid"
+                            st.rerun()
+
+                    # Back button
+                    with btn2:
+                        if st.button("Back", use_container_width=True):
+                            st.session_state.login_type = None
+                            st.session_state.login_error = None
+                            st.rerun()
     
     # STUDENT LOGIN
     elif st.session_state.login_type == "student":
