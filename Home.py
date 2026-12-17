@@ -150,6 +150,24 @@ def login_page():
             [class*="st-key-admin-login-card"] [data-testid="stHorizontalBlock"]:has(button) {
                 flex-wrap: nowrap !important;
             }
+
+            /* ROLE SELECTION - MOBILE */
+            [class*="st-key-role-selection-card"] [data-testid="stHorizontalBlock"] {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                align-items: center !important;
+                gap: 10px !important;
+            }
+
+            [class*="st-key-role-selection-card"] [data-testid="stHorizontalBlock"] > div {
+                min-width: 0 !important;
+            }
+
+            [class*="st-key-role-selection-card"] button {
+                width: 100% !important;
+                font-size: 14px !important;
+                padding: 5px !important;
+            }
         }
         </style>
         """,
@@ -169,7 +187,7 @@ def login_page():
         left, center, right = st.columns([2, 3, 2])
         with center:
             # Outer border for login selection
-            with st.container(border=True):
+            with st.container(key="role-selection-card", border=True):
                 # Admin Login
                 col1, col2 = st.columns([1, 3], gap="small")
                 with col1:
