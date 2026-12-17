@@ -116,6 +116,25 @@ def login_page():
             letter-spacing: 1px;
             margin-bottom: 25px;
         }
+
+        @media (max-width: 768px) {
+            /* Student icon and heading */
+            [class*="st-key-student-login-card"] [data-testid="stHorizontalBlock"] {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                align-items: center !important;
+                gap: 10px !important;
+            }
+
+            [class*="st-key-student-login-card"] [data-testid="stHorizontalBlock"] > div {
+                min-width: 0 !important;
+            }
+
+            /* Login and Back buttons */
+            [class*="st-key-student-login-card"] [data-testid="stHorizontalBlock"]:has(button) {
+                flex-wrap: nowrap !important;
+            }
+        }
         </style>
         """,
         unsafe_allow_html=True
@@ -225,8 +244,8 @@ def login_page():
     elif st.session_state.login_type == "student":
         left, center, right = st.columns([2, 3, 2])
         with center:
-            with st.container(border=True):
-                col1, col2 = st.columns([0.15, 0.85])
+            with st.container(key="student-login-card", border=True):
+                col1, col2 = st.columns([0.25, 0.75])
                 with col1:
                     st.image("icons/students.png", width=65)
                 with col2:
