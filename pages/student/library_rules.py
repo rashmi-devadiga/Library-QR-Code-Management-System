@@ -102,7 +102,7 @@ with st.container(border=True):
     rules = [
         (
             "01. Borrowing Limit",
-            "Students can borrow a maximum of 3 books at a time."
+            "Students can borrow a maximum of 2 books at a time."
         ),
         (
             "02. Borrowing Period",
