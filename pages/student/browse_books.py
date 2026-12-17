@@ -48,9 +48,11 @@ st.markdown("""
 .book-status {
     display: inline-block;
     font-size: 12px;
-    padding: 4px 10px;
+    padding: 5px 10px;
     border-radius: 12px;
     margin-top: 10px;
+    margin-bottom: 14px;
+    line-height: 1.5;
 }
 
 .available {
