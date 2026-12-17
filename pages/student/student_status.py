@@ -114,6 +114,41 @@ div.stButton > button:hover {
     color: #687386;
     font-size: 14px;
 }
+
+/* STUDENT NAVIGATION - MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+
+    [class*="st-key-student-nav"] [data-testid="stHorizontalBlock"] {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+    }
+
+    [class*="st-key-student-nav"] [data-testid="stHorizontalBlock"] > div {
+        flex: 1 1 calc(33.33% - 8px) !important;
+        min-width: calc(33.33% - 8px) !important;
+    }
+
+    [class*="st-key-student-nav"] button {
+        font-size: 13px !important;
+        padding: 5px !important;
+        min-height: 42px !important;
+    }
+}
+
+/* STUDENT OVERVIEW - 2 COLUMN MOBILE GRID */
+[class*="st-key-student-overview"] [data-testid="stHorizontalBlock"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    column-gap: 8px !important;
+    row-gap: 16px !important;
+}
+
+[class*="st-key-student-overview"] [data-testid="stHorizontalBlock"] > div {
+    flex: 1 1 calc(50% - 8px) !important;
+    min-width: calc(50% - 8px) !important;
+    max-width: calc(50% - 8px) !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -241,48 +276,49 @@ with col2:
     """, unsafe_allow_html=True)
 st.divider()
 
-nav1, nav2, nav3, nav4, nav5, nav6 = st.columns(
-    [1, 1, 1, 1, 1, 1]
-)
-with nav1:
-    if st.button(
-        "Home",
-        use_container_width=True,
-        type="primary" if st.session_state.portal_view == "Home" else "secondary"
-    ):
-        st.session_state.portal_view = "Home"
-        st.rerun()
-with nav2:
-    if st.button("Browse", use_container_width=True):
-        st.switch_page("pages/student/browse_books.py")
-with nav3:
-    if st.button(
-        "My Books",
-        use_container_width=True,
-        type="primary" if st.session_state.portal_view == "My Books" else "secondary"
-    ):
-        st.session_state.portal_view = "My Books"
-        st.rerun()
-with nav4:
-    if st.button(
-        "History",
-        use_container_width=True,
-        type="primary" if st.session_state.portal_view == "History" else "secondary"
-    ):
-        st.session_state.portal_view = "History"
-        st.rerun()
-with nav5:
-    if st.button(
-        "Rewards",
-        use_container_width=True,
-        type="primary" if st.session_state.portal_view == "Rewards" else "secondary"
-    ):
-        st.session_state.portal_view = "Rewards"
-        st.rerun()
-with nav6:
-    if st.button("Logout", use_container_width=True):
-        st.session_state.clear()
-        st.rerun()
+with st.container(key="student-nav"):
+    nav1, nav2, nav3, nav4, nav5, nav6 = st.columns(
+        [1, 1, 1, 1, 1, 1]
+    )
+    with nav1:
+        if st.button(
+            "Home",
+            use_container_width=True,
+            type="primary" if st.session_state.portal_view == "Home" else "secondary"
+        ):
+            st.session_state.portal_view = "Home"
+            st.rerun()
+    with nav2:
+        if st.button("Browse", use_container_width=True):
+            st.switch_page("pages/student/browse_books.py")
+    with nav3:
+        if st.button(
+            "My Books",
+            use_container_width=True,
+            type="primary" if st.session_state.portal_view == "My Books" else "secondary"
+        ):
+            st.session_state.portal_view = "My Books"
+            st.rerun()
+    with nav4:
+        if st.button(
+            "History",
+            use_container_width=True,
+            type="primary" if st.session_state.portal_view == "History" else "secondary"
+        ):
+            st.session_state.portal_view = "History"
+            st.rerun()
+    with nav5:
+        if st.button(
+            "Rewards",
+            use_container_width=True,
+            type="primary" if st.session_state.portal_view == "Rewards" else "secondary"
+        ):
+            st.session_state.portal_view = "Rewards"
+            st.rerun()
+    with nav6:
+        if st.button("Logout", use_container_width=True):
+            st.session_state.clear()
+            st.rerun()
 
 #  HOME VIEW 
 if st.session_state.portal_view == "Home":
@@ -307,23 +343,24 @@ if st.session_state.portal_view == "Home":
     st.write("")
     # LIBRARY OVERVIEW
     st.markdown("### Library Overview")
-    c1, c2, c3, c4 = st.columns(4)
-    summary_data = [
-        ("Books Issued", issued_count),
-        ("Overdue Books", overdue_count),
-        ("Fine (₹)", total_fine),
-        ("Total Transactions", len(history_rows))
-    ]
-    for col, (title, value) in zip(
-        [c1, c2, c3, c4], summary_data
-    ):
-        with col:
-            st.markdown(f"""
-            <div class="summary-card">
-                <div class="card-title">{title}</div>
-                <div class="card-value">{value}</div>
-            </div>
-            """, unsafe_allow_html=True)
+    with st.container(key="student-overview"):
+        c1, c2, c3, c4 = st.columns(4)
+        summary_data = [
+            ("Books Issued", issued_count),
+            ("Overdue Books", overdue_count),
+            ("Fine (₹)", total_fine),
+            ("Total Transactions", len(history_rows))
+        ]
+        for col, (title, value) in zip(
+            [c1, c2, c3, c4], summary_data
+        ):
+            with col:
+                st.markdown(f"""
+                <div class="summary-card">
+                    <div class="card-title">{title}</div>
+                    <div class="card-value">{value}</div>
+                </div>
+                """, unsafe_allow_html=True)
     st.write("")
     # CURRENTLY BORROWED BOOKS
     st.markdown("### Currently Borrowed Books")
