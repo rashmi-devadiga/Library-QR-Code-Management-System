@@ -243,7 +243,7 @@ def login_page():
         if is_mobile is None:
             st.info("Checking device...")
         elif is_mobile:
-            with st.container(border=True):
+            with st.container(key="admin-login-card", border=True):
                 st.warning(
                     "Please access the Administrator Portal "
                     "using a laptop or desktop."
@@ -252,9 +252,11 @@ def login_page():
                     "The Administrator Portal is not available "
                     "on mobile devices."
                 )
-                if st.button("Back", use_container_width=True):
-                    st.session_state.login_type = None
-                    st.rerun()
+                col1, col2, col3 = st.columns([1, 3, 1])
+                with col2:
+                    if st.button("Back", use_container_width=True):
+                        st.session_state.login_type = None
+                        st.rerun()
         else:
             left, center, right = st.columns([2, 3, 2])
             with center:
